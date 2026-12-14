@@ -78,6 +78,8 @@ document.addEventListener("click", (e) => {
     rounds = Number(d.rounds);
     dialog.querySelectorAll("[data-rounds]").forEach((b) => b.setAttribute("aria-pressed", String(b === el)));
   } else if ("close" in d) dialog.close();
+  else if ("drawer" in d) $<HTMLDialogElement>("drawer").showModal();
+  else if ("drawerClose" in d) $<HTMLDialogElement>("drawer").close();
   else if (d.type) {
     const on = !filters.types.delete(d.type);
     if (on) filters.types.add(d.type);
