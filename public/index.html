@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/hub.css">
+<title>Manna Games</title>
+<meta name="description" content="Free party games from Manna Hydration. One big screen, everyone joins on their phone.">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="logo" href="/">Manna Games</a><a data-shop="/collections/bottles" href="https://mannahydration.com/collections/bottles">Bottles</a><a data-shop="/collections/tumblers" href="https://mannahydration.com/collections/tumblers">Tumblers</a><a data-shop="/" href="https://mannahydration.com">Back to the shop</a></div></nav>
+
+<section class="hero"><div class="wrap">
+<div><h1>Game night! Bring your people.</h1><p>Pick a game, put it on the big screen and everybody joins on their phone. Free, no account, lots of laughing.</p>
+<button class="btn sun" type="button" data-host="mole">Host The Mole</button> <a class="btn line" href="#how">How it works</a></div>
+<form class="join" id="join"><b>Got a room code?</b><label for="code">Type the 4 letters on the host's screen, or scan the QR code with your camera.</label>
+<div class="row"><input id="code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button class="btn">Join</button></div><p class="err" id="joinerr" role="alert"></p></form>
+</div></section>
+
+<form class="bar" id="filters"><div class="wrap">
+<div class="row"><input type="search" name="q" placeholder="Search games" aria-label="Search games">
+<label>Sort by <select name="sort"><option value="title">Title, A to Z</option><option value="fewest">Players, fewest first</option><option value="most">Players, most first</option><option value="time">Length, shortest first</option><option value="new">Newest</option><option value="easy">Easiest to learn</option></select></label>
+<label>Players <select name="players"><option value="0">Any number</option><option value="1">Just me</option><option value="3">3 people</option><option value="4">4 people</option><option value="6">6 people</option><option value="8">8 people</option><option value="10">10 people</option></select></label>
+<label>Length <select name="minutes"><option value="0">Any</option><option value="5">Under 5 min</option><option value="15">Up to 15 min</option><option value="25">Up to 25 min</option></select></label></div>
+<div class="row" id="types" role="group" aria-label="Game type"></div>
+<div class="row"><button class="chip" id="ready" aria-pressed="false" type="button">Ready to play only</button><button class="chip" data-reset type="button">Reset</button><span class="count" id="count" aria-live="polite"></span></div>
+</div></form>
+
+<main class="wrap"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>No games match those filters. <button class="chip" data-reset type="button">Reset filters</button></p></main>
+
+<section class="wrap steps" id="how">
+<div><b>1. Pick a game</b><span>Choose what fits your group and time.</span></div>
+<div><b>2. Show the room</b><span>A TV or laptop shows a QR code and a 4-letter code.</span></div>
+<div><b>3. Everyone joins</b><span>Phones scan, add a name, and they're in.</span></div>
+<div><b>4. Play</b><span>Crown a winner, then run it back.</span></div>
+</section>
+
+<section class="band"><div class="wrap"><div><h2>Make it a real game night</h2><p>A bottle for everyone, in their own color.</p></div><div><a class="btn" data-shop="/collections/best-sellers" href="https://mannahydration.com/collections/best-sellers">Shop best sellers</a></div></div></section>
+
+<dialog id="dialog"></dialog>
+<script type="module" src="/js/hub.js"></script>
+</body>
+</html>

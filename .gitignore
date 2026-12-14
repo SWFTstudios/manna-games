@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+dist/
+# Built from src/client by scripts/build-client.mjs
+public/js/
+# Account ids and secrets never go in git
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.DS_Store
+*.log

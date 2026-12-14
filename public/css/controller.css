@@ -1,0 +1,54 @@
+body{min-height:100dvh;background:var(--tint);display:flex;flex-direction:column}
+header{--cap:#fff;display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;min-height:58px;font:600 16px var(--head)}
+#who{display:flex;align-items:center;gap:8px;font-size:18px}
+#who .bottle{height:34px}
+#who i{font:600 12px var(--head);background:var(--sun);color:var(--deep);border-radius:999px;padding:2px 9px}
+#where{margin-left:auto}
+.timer{font-size:17px}
+main{flex:1;display:flex;flex-direction:column;gap:16px;padding:20px 16px calc(24px + env(safe-area-inset-bottom));width:100%;max-width:520px;margin:0 auto}
+.card{background:#fff;border-radius:26px;padding:22px;box-shadow:0 6px 0 var(--line);display:grid;gap:14px}
+.card h1{font-size:31px;color:var(--deep)}
+.card p{color:var(--soft)}
+.center{text-align:center;justify-items:center}
+.center>.bottle{height:120px}
+.code{letter-spacing:.08em;color:#2b7189}
+.field{display:grid;gap:6px;font:600 16px var(--head)}
+.field input,.field textarea,.codein{font:600 20px 'Nunito Sans',sans-serif;border:3px solid var(--line);border-radius:18px;padding:12px 16px;width:100%;background:var(--tint);resize:none}
+.field :focus,.codein:focus{border-color:var(--teal);outline:none}
+.codein{font:700 36px var(--head);letter-spacing:.2em;text-align:center;text-transform:uppercase;border-style:dashed}
+.codein::placeholder{color:#7fa4b2}
+.card .err{color:var(--bad)}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{font:600 16px var(--head);margin-bottom:8px;padding:0}
+.bottles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick{display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;padding:8px 2px;border:3px solid transparent;border-radius:18px;position:relative;cursor:pointer}
+.pick .bottle{height:58px}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick:has(:checked){border-color:var(--deep);background:var(--tint)}
+.pick:has(:focus-visible){outline:3px solid #ffb703}
+.pick:has(:disabled){opacity:.25}
+.btn{width:100%;min-height:56px;font-size:19px}
+.btn.ghost{background:#fff;color:var(--deep);box-shadow:0 4px 0 var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip .bottle{height:30px}
+.link{background:none;border:0;text-decoration:underline;color:var(--soft);min-height:44px;margin-top:auto}
+.moment h1{font-size:38px}
+.quote{font:600 22px var(--head);background:var(--tint);border-radius:18px;padding:12px 18px;overflow-wrap:anywhere}
+.card .quote{color:var(--deep)}
+.card .small{font-size:14px;text-align:center}
+.count{font-size:14px;color:var(--soft);text-align:right;margin-top:-8px}
+.peek{border:0;border-radius:20px;background:var(--teal);color:#fff;min-height:64px;padding:10px 16px;font:600 18px/1.2 var(--head);display:grid;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;background:#2b7189}
+.peek span{grid-area:1/1;place-self:center}
+.peek .secret{visibility:hidden}
+.peek.open{background:var(--sun);color:var(--deep)}
+.peek.open .secret{visibility:visible}.peek.open .cover{visibility:hidden}
+.reacts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reacts button{font-size:38px;min-height:84px;border:0;border-radius:24px;background:#fff;box-shadow:0 5px 0 var(--line)}
+.reacts button:active{transform:translateY(4px);box-shadow:none}
+.votes{display:grid;gap:8px}
+.vote{display:flex;gap:12px;align-items:center;text-align:left;border:3px solid var(--line);border-radius:20px;background:#fff;padding:8px 14px;min-height:64px;overflow-wrap:anywhere}
+.vote b{display:block;font:600 17px var(--head)}
+.vote[aria-pressed=true]{border-color:var(--deep);background:var(--tint)}
+.vote[aria-pressed=true]::after{content:"✓";margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:#fff;font-weight:700}
+.shop{text-decoration:none;color:var(--deep);gap:4px}
+.shop b{font:600 22px var(--head)}
+.shop .go{text-decoration:underline;font-weight:700}

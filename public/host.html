@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/host.css">
+<title>Manna Games</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header><span class="logo">Manna Games</span><span id="round"></span><span id="timer" class="timer" role="timer" hidden></span><span class="room">Room <b id="roomcode"></b></span></header>
+<main id="stage"></main>
+<footer><div id="bar"></div><button id="full" type="button">Full screen</button></footer>
+<div id="paused" class="paused" hidden><b>Paused</b></div>
+<div id="offline" class="offline" hidden>Reconnecting...</div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="/js/host.js"></script>
+</body>
+</html>

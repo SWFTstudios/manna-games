@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "manna-games",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-01",
+
+  // No account id here on purpose. It comes from CLOUDFLARE_ACCOUNT_ID in .env,
+  // so moving to another Cloudflare account is a config change, not a code change.
+
+  "build": { "command": "node scripts/build-client.mjs", "watch_dir": "src" },
+
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+
+  // One Room object per live game. PartyServer maps /parties/room/<CODE> to it.
+  "durable_objects": { "bindings": [{ "name": "Room", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+
+  // Caps how many rooms one connection can open per minute.
+  "ratelimits": [
+    { "name": "CREATE_LIMIT", "namespace_id": "4201", "simple": { "limit": 10, "period": 60 } }
+  ],
+
+  "vars": {
+    // The address phones use to join, e.g. "https://play.mannahydration.com".
+    // Leave empty to use whatever address the TV opened.
+    "PUBLIC_ORIGIN": "",
+    "SHOP_URL": "https://mannahydration.com"
+  },
+
+  // Errors only. Request logs stay off because they include players' IP addresses.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+}

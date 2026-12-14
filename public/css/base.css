@@ -1,0 +1,37 @@
+/* Fonts are served from here, not Google, so no third party sees who is playing. */
+@font-face{font-family:Fredoka;src:url(/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(/fonts/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+/* Shop palette (teal, deep teal) plus one sunny accent. Shared by all pages. */
+:root{--teal:#3c89a2;--deep:#0d3541;--ink:#1c1c1c;--soft:#4f6169;--tint:#eef8fc;--line:#d5e2e8;--sun:#ffd166;--bad:#b3261e;--head:Fredoka,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:17px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1em var(--head);min-height:50px;padding:0 1.5em;border-radius:999px;border:0;text-decoration:none;background:var(--deep);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.btn.sun{background:var(--sun);color:var(--deep)}
+.btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+.chip{font:600 .95em var(--head);min-height:44px;padding:0 1.1em;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.err{color:var(--bad);font-weight:700;min-height:1.5em}
+.bottle{display:block;height:2.6em;width:auto;flex:none}
+.pchip{display:inline-flex;align-items:center;gap:.5em;background:#fff;color:var(--deep);border:3px solid var(--c);border-radius:999px;padding:.25em .9em .25em .7em;font-family:var(--head)}
+.pchip b{font-weight:600}
+.pchip i{font:600 .7em var(--head);background:var(--sun);border-radius:999px;padding:.15em .6em}
+.pchip.away{opacity:.5}
+.x{border:0;background:none;font-size:1.3em;line-height:1;min-width:32px;min-height:32px;margin-right:-.4em;color:var(--soft)}
+.timer{font:700 1.5em/1 var(--head);display:grid;place-items:center;min-width:2.2em;height:2.2em;border-radius:50%;background:#fff;color:var(--deep);font-variant-numeric:tabular-nums}
+.timer.low{background:var(--sun)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);background:var(--ink);color:#fff;font-weight:700;padding:.7em 1.2em;border-radius:18px;max-width:min(92vw,30em);width:max-content;text-align:center;transition:transform .2s;z-index:30;pointer-events:none}
+.toast.on{transform:translate(-50%,0)}
+.offline{position:fixed;top:0;left:0;right:0;background:var(--sun);color:var(--deep);font:600 1em var(--head);text-align:center;padding:.4em;z-index:25}
+@media(prefers-reduced-motion:no-preference){
+  .pop,.fresh{animation:pop .35s cubic-bezier(.3,1.5,.6,1)}
+  .timer.low{animation:beat 1s infinite}
+}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@keyframes beat{50%{transform:scale(1.1)}}
