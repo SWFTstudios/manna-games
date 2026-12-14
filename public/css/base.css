@@ -1,5 +1,6 @@
 /* Fonts are served from here, not Google, so no third party sees who is playing. */
 @font-face{font-family:Fredoka;src:url(/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Nunito Sans";src:url(/fonts/nunito-sans.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 /* Shop palette (teal, deep teal) plus one sunny accent. Shared by all pages. */
 :root{--teal:#3c89a2;--deep:#0d3541;--ink:#1c1c1c;--soft:#4f6169;--tint:#eef8fc;--line:#d5e2e8;--sun:#ffd166;--bad:#b3261e;--head:Fredoka,system-ui,sans-serif}
